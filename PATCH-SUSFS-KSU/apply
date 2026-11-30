@@ -1,0 +1,6 @@
+cd ~/kernel_xiaomi_mojito/KernelSU-Next
+git apply --check ../PATCH-SUSFS-KSU/susfs-glue-legacy.patch && git apply ../PATCH-SUSFS-KSU/susfs-glue-legacy.patch && git diff --stat | tail -3
+
+cd ~/kernel_xiaomi_mojito
+sed -i 's/^# CONFIG_KSU_SUSFS is not set$/CONFIG_KSU_SUSFS=y/' arch/arm64/configs/vendor/mojito_defconfig
+grep -n "CONFIG_KSU_SUSFS" arch/arm64/configs/vendor/mojito_defconfig | head -3
